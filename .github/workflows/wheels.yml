@@ -24,7 +24,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ ubuntu-22.04, windows-2022, macos-15 ]
+        os: [ ubuntu-22.04, windows-2022 ]
         arch: [ auto ]
         rust_target: [ '' ]
         include:
@@ -37,9 +37,6 @@ jobs:
           - os: windows-11-arm
             arch: ARM64
             rust_target: 'aarch64-pc-windows-msvc'
-          - os: macos-15
-            arch: arm64
-            rust_target: 'aarch64-apple-darwin'
 
     steps:
       - name: Enable zram
